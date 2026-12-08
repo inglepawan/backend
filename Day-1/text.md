@@ -1,1 +1,0 @@
-This was a thery class, where I've learnt more about usecase, relevance, and how this saved the data from hackers.
