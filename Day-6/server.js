@@ -1,15 +1,22 @@
+﻿require("dotenv").config()
+
 const app = require("./src/app")
 const mongoose = require("mongoose")
 
-function connectToDb(){
-    mongoose.connect("mongodb+srv://pawan:rNnUYfE8s8IL3wYP@backend.ktqbnu6.mongodb.net/Day-6")
-    .then(()=>{
-        console.log("Connnected to Database")
+async function startServer() {
+    const mongoUri = process.env.MONGO_URI
+    if (!mongoUri) {
+        throw new Error("MONGO_URI environment variable is required")
+    }
+
+    await mongoose.connect(mongoUri)
+    console.log("Connected to Database")
+    app.listen(3000, () => {
+        console.log("server is running")
     })
 }
 
-connectToDb()
-
-app.listen(3000, ()=>{
-    console.log("server is runnning ")
+startServer().catch((error) => {
+    console.error("Failed to start server:", error.name)
+    process.exitCode = 1
 })
