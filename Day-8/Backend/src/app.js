@@ -1,8 +1,9 @@
 const express = require("express")
 const noteModel = require("./models/note.model")
+const cors = require("cors")
 
 const app = express()
-
+app.use(cors()) // this will allow cross origin website to make a request on this server
 app.use(express.json())
 
 app.post("/notes", async (req, res)=>{
