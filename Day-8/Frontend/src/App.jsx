@@ -1,46 +1,79 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import axios from "axios"
 
 
 function App() {
 
-  const [ notes, setNotes ] = useState([
-    {
-      name : "Pawan",
-      age : 27
-    },
-    {
-      name : "Swati",
-      age : 27
-    },
-    {
-      name : "Nandini",
-      age : 27
-    },
-    {
-      name : "Tanu",
-      age : 27
-    }
-  ])
+  const [notes, setNotes] = useState([])
 
-  axios.get('http://localhost:3000/notes')
-  .then((res)=>{
-    setNotes(res.data.notes)
-  })
+  function fetchNotes() {
+    axios.get('http://localhost:3000/notes')
+      .then((res) => {
+        setNotes(res.data.notes)
+      })
+  }
 
-  
+
+
+  // After my component renders, execute the code written inside this function
+  useEffect(() => {
+    fetchNotes()
+  }, [])
+
+  function handleSubmit(e) {
+    e.preventDefault()
+    const { name, age, email } = e.target.elements
+    console.log(name.value, age.value, email.value)
+
+    //sending data to body in boj format like we use to do in postman in json format
+    axios.post("http://localhost:3000/notes", {
+      name: name.value,
+      age: age.value,
+      email: email.value
+    })
+      .then(res => {
+        console.log(res.data)
+
+        fetchNotes()  // fetching the updated notes data 
+      })
+  }
+  function deleteNote(noteId) {
+    axios.delete("http://localhost:3000/notes/"+noteId)
+      .then(res => {
+        console.log(res.data)
+        fetchNotes()
+      })
+  }
+
+  function updateNote(noteId){
+    axios.patch("http://localhost:3000/notes/"+noteId)
+    .then(res=>{
+      console.log(res.params._id)
+      fetchNotes()
+    })
+  }
+
+
   return (
     <>
-    <div className="notes flex gap-2 p-5 ">
-      {
-        notes.map(note =>{
-          return<div className="rounded-xl p-3 bg-[#494949] max-w-sm">
-                  <h1>{note.name}</h1>
-                  <h4>{note.age}</h4>
+      <form className="create-note flex gap-3 m-2 p-3 bg-white" onSubmit={handleSubmit}>
+        <input name='name' type="text" placeholder='Enter Name' required />
+        <input name='age' type="number" placeholder='Enter Age' required />
+        <input name='email' type="email" placeholder='Enter Email' required />
+        <button>Create Note</button>
+      </form>
+      <div className="notes flex gap-2 p-5 ">
+        {
+          notes.map(note => {
+            return <div className="rounded-xl p-3 bg-[#494949] max-w-sm">
+              <h1>{note.name}</h1>
+              <h4>{note.age}</h4>
+              <button onClick={() => { deleteNote(note._id) }} className='bg-green-700 text-white rounded-2xl p-2 m-2 active:hover:scale-125'>Delete</button>
+              <button onClick={()=>{ updateNote(note._id)}}>✏️</button>
+            </div>
+          })
+        }
       </div>
-        })
-      }
-    </div>
     </>
   )
 }
