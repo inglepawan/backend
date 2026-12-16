@@ -33,7 +33,7 @@ function App() {
     })
       .then(res => {
         console.log(res.data)
-
+        e.target.reset()
         fetchNotes()  // fetching the updated notes data 
       })
   }
@@ -45,13 +45,13 @@ function App() {
       })
   }
 
-  function updateNote(noteId){
-    axios.patch("https://backend-av7f.onrender.com/notes/"+noteId)
-    .then(res=>{
-      console.log(res.params._id)
-      fetchNotes()
-    })
-  }
+  // function updateNote(){
+  //   axios.patch("https://backend-av7f.onrender.com/notes/"+noteId)
+  //   .then(res=>{
+  //     console.log(res.params._id)
+  //     fetchNotes()
+  //   })
+  // }
 
 
   return (
@@ -62,7 +62,7 @@ function App() {
         <input name='email' type="email" placeholder='Enter Email' required />
         <button>Create Note</button>
       </form>
-      <div className="notes flex gap-2 p-5 ">
+      <div className="notes flex gap-2 p-5 flex-wrap">
         {
           notes.map(note => {
             return <div className="rounded-xl p-3 bg-[#494949] max-w-sm">
