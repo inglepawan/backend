@@ -39,17 +39,17 @@ app.delete("/notes/:id", async (req, res)=>{
     })
 })
 
-app.patch("/notes/:id", async (req, res)=>{
-    const id = req.params.id
-   const {name} = req.body
+// app.patch("/notes/:id", async (req, res)=>{
+//     const id = req.params.id
+//    const {name} = req.body
 
-   await noteModel.findByIdAndUpdate(id, { name })
+//    await noteModel.findByIdAndUpdate(id, { name })
 
-   res.status(200).json({
-    message : "Note updated successfully"
-   })
+//    res.status(200).json({
+//     message : "Note updated successfully"
+//    })
 
-})
+// })
 
 //if user sends unknow api request this middleware will handle this
 app.use('*name', (req,res)=>{
