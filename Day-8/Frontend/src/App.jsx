@@ -7,7 +7,7 @@ function App() {
   const [notes, setNotes] = useState([])
 
   function fetchNotes() {
-    axios.get('http://localhost:3000/notes')
+    axios.get('https://backend-av7f.onrender.com/notes')
       .then((res) => {
         setNotes(res.data.notes)
       })
@@ -26,7 +26,7 @@ function App() {
     console.log(name.value, age.value, email.value)
 
     //sending data to body in boj format like we use to do in postman in json format
-    axios.post("http://localhost:3000/notes", {
+    axios.post("https://backend-av7f.onrender.com/notes", {
       name: name.value,
       age: age.value,
       email: email.value
@@ -38,7 +38,7 @@ function App() {
       })
   }
   function deleteNote(noteId) {
-    axios.delete("http://localhost:3000/notes/"+noteId)
+    axios.delete("https://backend-av7f.onrender.com/notes/"+noteId)
       .then(res => {
         console.log(res.data)
         fetchNotes()
@@ -46,7 +46,7 @@ function App() {
   }
 
   function updateNote(noteId){
-    axios.patch("http://localhost:3000/notes/"+noteId)
+    axios.patch("https://backend-av7f.onrender.com/notes/"+noteId)
     .then(res=>{
       console.log(res.params._id)
       fetchNotes()
