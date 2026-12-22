@@ -1,20 +1,42 @@
-const express = require("express")
-const userModel = require("../models/user.model")
+const express = require("express");
+const userModel = require("../models/user.model");
+const jwt = require("jsonwebtoken");
 
+const authRouter = express.Router();
 
-const authRouter = express.Router()
+authRouter.post("/register", async (req, res) => {
+  const { name, email, password, age } = req.body;
 
-authRouter.post("/register", async(req, res)=>{
-    const { name, email, password, age} = req.body
+  const isUserAlreadyExists = await userModel.findOne({ email });
 
-const user = await userModel.create({
-        name, email, password, age
-    })
+  if (isUserAlreadyExists) {
+    return res.status(400).json({
+      message: "User already exists. Please login using this email address",
+    });
+  }
 
-    res.status(201).json({
-        message : "User Registered",
-        user
-    })
-})
+  const user = await userModel.create({
+    name,
+    email,
+    password,
+    age,
+  });
+  
+  const token = jwt.sign(
+    {
+        id : user._id,
+        email : user.email
+    },
+    process.env.JWT_SECRET
+  )
 
-module.exports = authRouter
+  res.cookie("jwt_token", token)
+
+  res.status(201).json({
+    message: "User Registered",
+    user,
+    token
+  });
+});
+
+module.exports = authRouter;
