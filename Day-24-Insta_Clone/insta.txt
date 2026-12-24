@@ -1,0 +1,29 @@
+Features 
+
+1. Authentication-
+     - Register
+          - save user data
+          - share token with user 
+     - Login
+     - Logout
+     - OTP based registration 
+
+2. Posts
+     - Create Post
+     - Can see/read the feed
+     - Like the post (Collection types)     
+     - Save post 
+
+3. Users 
+     - Followers
+     - Following    
+
+4. Profile 
+     - user = {     // Schema
+          username = string,
+          email = string,
+          password = string,
+          bio = string,
+          profile_img = string,
+          followers = Array
+     }
