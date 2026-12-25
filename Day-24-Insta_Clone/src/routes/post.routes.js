@@ -8,7 +8,6 @@ const upload = multer({storage : multer.memoryStorage()})
  * API name - /api/posts
  */
 
-
 postRouter.post("/", upload.single("imgUrl"),postController.createPostController)
 
 module.exports = postRouter
