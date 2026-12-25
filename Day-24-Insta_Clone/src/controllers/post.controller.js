@@ -22,7 +22,7 @@ async function createPostController(req, res) {
     // if token is found then we've verify it 
     let decoded = null
 try {
-     decoded = jwt.verify(token, process.env.JWT_SECRET)
+     const decoded = jwt.verify(token, process.env.JWT_SECRET)
 } catch (error) {
     return res.status(401).json({
         message : "Unauthorised access 🚫"
@@ -46,6 +46,81 @@ try {
     })
 }
 
+async function getPostControllers(req, res) {
+   const token = req.cookies.token  // to check which user has made the request
+
+   if(!token){
+    return res.status(401).json({
+        message : "Unauthorised user 🚫"
+    })
+  }
+    let decoded = null // as decoded is block scoped we need to declare it outside 
+    try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET)
+    } catch (error) {
+        return res.status(401).json({
+            message : "Invlid token"
+        })
+    }
+
+    const userId = decoded.id //show the Id that we received from the token and saved in userId variable 
+
+    const posts = await postModel.find({
+        user : userId  // show all posts from the Id that we've received from the token
+    })
+
+    res.status(200).json({
+        message : "Posts fetched successfully",
+        posts
+    })
+}
+
+async function getPostDetailsController(req, res){
+  const token = req.cookies.token
+     
+  if(!token){
+    return res.status(401).json({
+        message : "Unauthorised user 🚫"
+    })
+  }
+
+  let decoded;
+
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET)
+  } catch (error) {
+    return res.status(401).json({
+        message : "Invalid Token"
+    })
+  }
+
+  const userId = decoded.id  // will receive the id- the user who made the request
+  const postId = req.params.postId  // to check which post user wants to see
+
+  const post = await postModel.findById(postId)
+
+  if(!post){
+    return res.status(404).json({
+        message : "Post not found"
+    })
+  }
+
+  const isValidUser = post.user.toString() === userId // converted object Id into string as userId is already saved in string
+
+  if(!isValidUser){
+    return res.status(403).json({
+        message : "Forbidden Content"
+    })
+  }
+
+  return res.status(200).json({
+    message : "Post fetched successfully",
+    post
+  })
+}
+
 module.exports = {
-    createPostController
+    createPostController,
+    getPostControllers,
+    getPostDetailsController
 }
