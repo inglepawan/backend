@@ -10,6 +10,10 @@ Features
 
 2. Posts
      - Create Post
+              - caption - string
+              - img_ulr - string
+              - user - userID
+              - cratedAt - Date-TimeRanges
      - Can see/read the feed
      - Like the post (Collection types)     
      - Save post 
