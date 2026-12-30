@@ -2,6 +2,7 @@ const { toFile } = require("@imagekit/nodejs");
 const postModel = require("../models/post.model");
 const ImageKit = require("@imagekit/nodejs");
 const jwt = require("jsonwebtoken");
+const likeModel = require("../models/like.model")
 
 const imagekit = new ImageKit({
   privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
@@ -68,8 +69,35 @@ async function getPostDetailsController(req, res) {
   });
 }
 
+async function likePostController(req, res){
+
+  const username = req.user.username
+  const postId = req.params.postId
+
+  //before we like, check whether the post is even exists or not
+
+  const post = await postModel.findById(postId)
+
+  if(!post){
+    return res.status(404).json({
+      message : "Post not found"
+    })
+  }
+// if we found the post so crate the document to store the like using model
+  const like = await likeModel.create({
+    post : postId,
+    user : username
+  })
+
+  return res.status(200).json({
+    message : "Post liked successfully",
+    like
+  })
+}
+
 module.exports = {
   createPostController,
   getPostControllers,
   getPostDetailsController,
+  likePostController
 };
