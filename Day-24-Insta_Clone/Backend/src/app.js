@@ -7,10 +7,10 @@ app.use(express.json())
 app.use(cookieParser())
 
 //require routes 
-const authRouter = require("../src/routes/auth.routes")
-const postRouter = require("../src/routes/post.routes")
-const userRoutet = require("../src/routes/user.routes");
-const userRouter = require("../src/routes/user.routes");
+const authRouter = require("./routes/auth.routes")
+const postRouter = require("./routes/post.routes")
+const userRoutet = require("./routes/user.routes");
+const userRouter = require("./routes/user.routes");
 
 //using routes
 
