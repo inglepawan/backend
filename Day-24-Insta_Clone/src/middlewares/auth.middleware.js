@@ -13,7 +13,7 @@ async function identifyUser(req, res, next){
   // if token is found then we've verify it
   let decoded = null;
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+     decoded = jwt.verify(token, process.env.JWT_SECRET);
   } catch (error) {
     return res.status(401).json({
       message: "Unauthorised access 🚫",
