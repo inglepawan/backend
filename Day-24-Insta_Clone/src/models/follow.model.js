@@ -8,14 +8,14 @@ const followSchema = new mongoose.Schema(
     followee: {
       type: String,
     },
-    status: {
-      type: String,
-      default: pending,
-      enum: {
-        values: ["pending", "accepted", "rejected"],
-        message: "Status can onle be pending, accepted or rejected",
-      },
-    },
+    // status: {
+    //   type: String,
+    //   default: pending,
+    //   enum: {
+    //     values: ["pending", "accepted", "rejected"],
+    //     message: "Status can onle be pending, accepted or rejected",
+    //   },
+    // },  // feature addition is pending
   },
   {
     timestamps: true,
