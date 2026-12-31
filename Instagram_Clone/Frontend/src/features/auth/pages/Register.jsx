@@ -25,11 +25,11 @@ const Register = () => {
                     className='bg-white text-black border-none outline-none px-2 py-3 w-full rounded-2xl' type="text" name='username' placeholder='Enter Username' />
                     <input 
                     onInput={(e)=> {setEmail(e.target.value)}}
-                    className='bg-white text-black border-none outline-none px-2 py-3 w-full rounded-2xl' type="email" name='email' placeholder='Enter Email' />
+                    className='bg-white text-black border-none outline-none px-2 py-3 w-full rounded-2xl' type="email" name='email' placeholder='Enter Email' required />
                     <input 
                     onInput={(e)=> {setPassword(e.target.value)}}
-                    className='bg-white text-black border-none outline-none px-2 py-3 w-full rounded-2xl' type="password" name="password" placeholder='Enter Password' />
-                    <button className='border-none outline-none px-2 py-3 w-full rounded-2xl bg-red-600 text-blue-50 cursor-pointer' type="submit">LogIn</button>
+                    className='bg-white text-black border-none outline-none px-2 py-3 w-full rounded-2xl' type="password" name="password" placeholder='Enter Password' required />
+                    <button className='border-none outline-none px-2 py-3 w-full rounded-2xl bg-red-600 text-blue-50 cursor-pointer hover:bg-green-600 active:scale-110' type="submit">LogIn</button>
                 </form>
                 <p>Already  have an account? <Link to="/login" className='text-blue-300'>Log In</Link></p>
             </div>

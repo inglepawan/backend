@@ -1,5 +1,5 @@
 import { RouterProvider } from "react-router"
-import AppRoutes from "./AppRoutes"
+import { router } from "./AppRoutes.jsx"
 import './index.css'
 import { AuthProvider } from "./features/auth/auth.context.jsx"
 
@@ -7,7 +7,7 @@ function App() {
 
   return (
     <AuthProvider>
-      <AppRoutes />
+      <RouterProvider router={router} />
     </AuthProvider>
   )
 }
